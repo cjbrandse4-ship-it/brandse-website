@@ -18,7 +18,7 @@ export default function StumpGrindingPage() {
   const isFr = lang === 'fr';
 
   const pageTitle = isFr
-    ? "Service d'essouchement | Ouest-de-l'Île | Brandse"
+    ? "Services d'essouchement | Ouest-de-l'Île | Brandse"
     : "Stump Grinding Services | West Island Montreal | Brandse";
   const pageDesc = isFr
     ? "Essouchage professionnel dans l'Ouest de l'Île de Montréal : enlèvement complet des souches, nettoyage du site, prix compétitifs. Estimation gratuite."
