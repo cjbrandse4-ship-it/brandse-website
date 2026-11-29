@@ -1108,7 +1108,7 @@ export const citySeo: Record<string, { en: CitySeoCopy; fr: CitySeoCopy }> = {
     fr: { title: "Abattage d'arbres à Kirkland | Agrile du frêne", description: "Abattage et élagage à Kirkland pour les érables vieillissants et les frênes tués par l'agrile. Nous gérons les permis du comité. Estimation gratuite." },
   },
   'dollard-des-ormeaux': {
-    en: { title: 'Tree Removal in DDO (Dollard-des-Ormeaux) | Brandse', description: 'Dollard-des-Ormeaux tree removal & pruning — specialists in brittle Manitoba Maples and Montreal agglomeration permits. Licensed, insured. Free quote.' },
+    en: { title: 'Tree Removal & Pruning in Dollard-des-Ormeaux | Brandse', description: 'Dollard-des-Ormeaux tree removal and pruning, with experience in brittle Manitoba maples and Montreal agglomeration permits. Free quote today.' },
     fr: { title: "Abattage d'arbres à Dollard-des-Ormeaux (DDO) | Brandse", description: "Abattage et élagage à Dollard-des-Ormeaux — spécialistes des érables à Giguère cassants et des permis de l'agglomération. Licencié. Estimation gratuite." },
   },
   'dorval': {
