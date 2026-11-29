@@ -18,10 +18,10 @@ export default function StumpGrindingPage() {
   const isFr = lang === 'fr';
 
   const pageTitle = isFr
-    ? "Essouchement et essouchage | Ouest-de-l'Île | Brandse"
+    ? "Service d'essouchement | Ouest-de-l'Île | Brandse"
     : "Stump Grinding Services | West Island Montreal | Brandse";
   const pageDesc = isFr
-    ? "Essouchage professionnel dans l'Ouest de l'Île de Montréal. Enlèvement complet des souches, nettoyage du site, prix compétitifs. Estimations gratuites."
+    ? "Essouchage professionnel dans l'Ouest de l'Île de Montréal : enlèvement complet des souches, nettoyage du site, prix compétitifs. Estimation gratuite."
     : "Professional stump grinding in West Island Montreal. Complete stump removal, site cleanup, competitive pricing. Free estimates.";
 
   const risks = [
@@ -131,7 +131,7 @@ export default function StumpGrindingPage() {
               {isFr ? 'Nettoyage de Terrain' : 'Property Cleanup'}
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-              {isFr ? "Services d'Essouchage Professionnels" : 'Professional Stump Grinding'}
+              {isFr ? "Services d'essouchage professionnels" : 'Professional Stump Grinding'}
             </h1>
             <p className="text-xl text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed">
               {isFr
