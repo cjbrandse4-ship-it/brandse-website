@@ -22,7 +22,7 @@ export default function TreeTrimmingPage() {
     : "Tree Trimming & Pruning | West Island Montreal | Brandse";
   const pageDesc = isFr
     ? "Émondage et élagage d'arbres dans l'Ouest-de-l'Île : bois mort, éclaircissage, réduction de cime. Arboriculteurs certifiés. Soumission gratuite."
-    : "Expert tree trimming, pruning & crown reduction in West Island Montreal. Improve tree health, safety & aesthetics. Certified arborists.";
+    : "Tree trimming, pruning and crown reduction in the West Island of Montreal for healthier, safer trees. Request your free estimate from Brandse today.";
 
   const techniques = [
     {
