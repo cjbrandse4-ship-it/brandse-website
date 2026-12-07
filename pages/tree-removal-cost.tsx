@@ -21,10 +21,10 @@ export default function TreeRemovalCostPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const pageTitle = isFr
-    ? "Coût d'abattage d'arbre, Ouest-de-l'Île (2026) | Brandse"
+    ? "Coût d'abattage d'arbre | Ouest-de-l'Île 2026 | Brandse"
     : 'Tree Removal Cost in the West Island (2026 Prices) | Brandse';
   const pageDesc = isFr
-    ? "Abattage d'arbre dans l'Ouest de l'Île : 500 $ à 5 500 $+ selon la taille. Tableau de prix 2026 par taille d'arbre, facteurs de coût et frais de permis par ville."
+    ? "Abattage d'arbre dans l'Ouest de l'Île : de 500 $ à 5 500 $+ selon la taille. Prix 2026 par taille d'arbre, facteurs de coût et permis par ville."
     : 'Tree removal in West Island Montreal costs $500 to $5,500+ depending on size. 2026 price table by tree size, cost factors, and permit fees by city.';
 
   // The direct answer — the passage AI engines extract. Number first.
