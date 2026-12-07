@@ -21,7 +21,7 @@ export default function EmergencyServicesPage() {
     ? "Urgence arbres 24/7 | Ouest de l'Île de Montréal | Brandse"
     : "24/7 Emergency Tree Service | West Island Montreal | Brandse";
   const pageDesc = isFr
-    ? "Arbre tombé ou dangereux après une tempête? Intervention d'urgence 24/7 dans l'Ouest de l'Île de Montréal. Appelez le (438) 365-5410. Estimation gratuite."
+    ? "Arbre tombé ou dangereux après une tempête ? Intervention d'urgence 24/7 dans l'Ouest de l'Île de Montréal. Appelez le (438) 365-5410. Estimation gratuite."
     : 'Rapid response for fallen or hazardous trees following storms. 24/7 emergency tree service in West Island Montreal. Call (438) 365-5410.';
 
   const features = [
