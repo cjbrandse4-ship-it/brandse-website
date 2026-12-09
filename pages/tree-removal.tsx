@@ -18,10 +18,10 @@ export default function TreeRemovalPage() {
   const isFr = lang === 'fr';
 
   const pageTitle = isFr
-    ? "Abattage d'arbres | Ouest-de-l'Île de Montréal | Brandse"
+    ? "Abattage d'arbre Montréal, Ouest-de-l'Île | Brandse"
     : "Professional Tree Removal | West Island Montreal | Brandse";
   const pageDesc = isFr
-    ? "Services d'abattage d'arbres sécuritaires et efficaces dans l'Ouest de l'Île de Montréal. Arboriculteurs certifiés. Soumission gratuite!"
+    ? "Abattage d'arbre à Montréal, dans l'Ouest-de-l'Île : arbres morts, malades ou dangereux retirés en sécurité, débris ramassés. Soumission gratuite."
     : "Safe and efficient tree removal services in West Island Montreal. Certified arborists handle hazardous trees with precision. Free quote!";
 
   const signs = [
@@ -150,7 +150,7 @@ export default function TreeRemovalPage() {
               {isFr ? 'Arboriculteurs Certifiés' : 'Certified Arborists'}
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-              {isFr ? "Services d'Abattage d'Arbres Professionnels" : 'Professional Tree Removal Services'}
+              {isFr ? "Abattage d'arbre à Montréal, dans l'Ouest-de-l'Île" : 'Professional Tree Removal Services'}
             </h1>
             <p className="text-xl text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed">
               {isFr
@@ -184,6 +184,13 @@ export default function TreeRemovalPage() {
                     {isFr
                       ? "Bien que nous fassions tout notre possible pour préserver les arbres grâce à l'émondage, l'abattage est parfois la seule option sécuritaire. Un arbre mort, malade ou structurellement compromis pose un risque majeur pour votre propriété, surtout lors des violentes tempêtes fréquentes au Québec."
                       : 'While we do everything possible to preserve trees through trimming, removal is sometimes the only safe option. A dead, diseased, or structurally compromised tree poses a major risk to your property, especially during Quebec\'s frequent severe storms.'}
+                  </p>
+                  <p>
+                    {isFr ? 'Pour connaître les prix, consultez notre ' : 'For prices, see our '}
+                    <Link href={getLocalizedPath('/tree-removal-cost')} className="text-[#2D5016] font-semibold underline hover:text-[#3a6b1e]">
+                      {isFr ? "guide du coût d'abattage d'arbre" : 'tree removal cost guide'}
+                    </Link>
+                    {isFr ? ' : fourchettes par taille, facteurs de coût et frais de permis.' : ': ranges by tree size, cost factors, and permit fees.'}
                   </p>
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
