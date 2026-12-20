@@ -11,7 +11,7 @@ import LastUpdated from '../components/LastUpdated';
 import RichText, { stripLinks } from '../components/RichText';
 import { useLanguage } from '../lib/useLanguage';
 import { siteConfig, ORG_ID } from '../lib/seo';
-import { cityPagesDate } from '../data/pageDates';
+import { cityPageDate } from '../data/pageDates';
 import { bylawLinks } from '../data/bylawLinks';
 import { locations, getLocation, getLocationSlug, citySeo, Location } from '../data/locations';
 import { useState } from 'react';
@@ -34,6 +34,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   return (
     <div className="border border-gray-200 rounded-xl overflow-hidden">
       <button
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between px-6 py-4 text-left hover:bg-gray-50 transition-colors"
       >
@@ -49,10 +50,17 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   );
 }
 
+const projectQuoteLabels: Record<string, { en: string; fr: string }> = {
+  hudson: { en: 'Request a quote for a tree near a garage', fr: 'Demander une soumission pour un arbre près du garage' },
+  beaconsfield: { en: 'Get a quote for tight access near a pool', fr: 'Demander une soumission pour un accès restreint près de la piscine' },
+};
+
 export default function CityPage({ location }: Props) {
   const { lang, t, getLocalizedPath } = useLanguage();
   const lt = t.locationTemplate;
   const city = location.name;
+  const modifiedDate = cityPageDate(location.slug);
+  const quoteUrl = `${getLocalizedPath('/contact')}?town=${location.slug}`;
   const cityContent = location.content[lang];
 
   const r = (s: string) => s.replace(/\{city\}/g, city);
@@ -107,7 +115,7 @@ export default function CityPage({ location }: Props) {
         '@type': 'WebPage',
         '@id': `${siteConfig.domain}${path}#webpage`,
         url: `${siteConfig.domain}${path}`,
-        dateModified: cityPagesDate,
+        dateModified: modifiedDate,
         about: { '@id': ORG_ID },
       },
     ],
@@ -153,7 +161,7 @@ export default function CityPage({ location }: Props) {
             {r(lt.heroSubtitle)}
           </p>
           <Link
-            href={getLocalizedPath('/contact')}
+            href={quoteUrl}
             className="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#2D5016] rounded-lg font-semibold text-lg hover:bg-gray-100 transition-colors shadow-xl"
           >
             {t.common.getFreeQuote} <ArrowRight className="w-5 h-5" />
@@ -288,7 +296,17 @@ export default function CityPage({ location }: Props) {
                     sizes="(min-width: 768px) 50vw, 100vw"
                     className="w-full h-auto"
                   />
-                  <figcaption className="px-5 py-4 text-sm text-gray-600 leading-relaxed">{photo[lang]}</figcaption>
+                  <figcaption className="px-5 py-4 text-sm text-gray-700 leading-relaxed">
+                    {photo[lang]}
+                    <Link href={quoteUrl} className="block mt-3 font-semibold text-[#2D5016] underline">
+                      {projectQuoteLabels[location.slug]?.[lang] ?? (lang === 'fr' ? `Demander une soumission à ${city}` : `Request a quote in ${city}`)}
+                    </Link>
+                    {location.slug === 'saint-lazare' && (
+                      <Link href={getLocalizedPath('/emergency-services')} className="block mt-3 text-red-700 underline">
+                        {lang === 'fr' ? 'Arbre tombé ? Urgence 24 h sur 24' : 'Fallen tree? Get 24-hour emergency help'}
+                      </Link>
+                    )}
+                  </figcaption>
                 </figure>
               ))}
             </div>
@@ -341,7 +359,7 @@ export default function CityPage({ location }: Props) {
           </div>
         </div>
       </section>
-      <LastUpdated date={cityPagesDate} lang={lang} />
+      <LastUpdated date={modifiedDate} lang={lang} />
       <Footer />
     </>
   );

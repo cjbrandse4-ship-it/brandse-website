@@ -9,6 +9,8 @@ import SEOHead from '../../components/SEOHead';
 import Breadcrumbs from '../../components/Breadcrumbs';
 import RichText from '../../components/RichText';
 import { useLanguage } from '../../lib/useLanguage';
+import { bylawLinks } from '../../data/bylawLinks';
+import { ORG_ID, siteConfig } from '../../lib/seo';
 import { blogPosts, BlogPost } from '../../data/blogPosts';
 
 interface Props {
@@ -36,32 +38,35 @@ export default function BlogPostPage({ post }: Props) {
   // seoTitle for the <title> tag, while the H1 keeps the full title.
   const pageTitle = content.seoTitle ?? `${content.title} | Brandse`;
 
+  const articleUrl = new URL(getLocalizedPath(`/blog/${post.slug}`), siteConfig.domain).href;
   const articleSchema = {
+    "inLanguage": isFr ? 'fr-CA' : 'en-CA',
+    "url": articleUrl,
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": content.title,
     "description": content.metaDescription,
-    "image": post.image,
+    "image": new URL(post.image, siteConfig.domain).href,
     "datePublished": post.date,
     "dateModified": post.updated ?? post.date,
     "author": {
       "@type": "Person",
       "name": post.author,
       "jobTitle": "Founder & Owner",
-      "worksFor": { "@id": "https://www.servicedarbresbrandse.com/#organization" },
+      "worksFor": { "@id": ORG_ID },
     },
     "publisher": {
       "@type": "Organization",
       "name": "Service d'Arbres Brandse Inc",
-      "@id": "https://www.servicedarbresbrandse.com/#organization",
+      "@id": ORG_ID,
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.servicedarbresbrandse.com/logo-schema.png",
+        "url": siteConfig.logo,
       },
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://www.servicedarbresbrandse.com/blog/${post.slug}`,
+      "@id": articleUrl,
     },
   };
 
@@ -182,6 +187,15 @@ export default function BlogPostPage({ post }: Props) {
               })}
             </div>
           </div>
+          {post.slug === 'tree-removal-permits-pointe-claire-dorval-beaconsfield' && (
+            <aside className="max-w-3xl mx-auto px-4 mt-6">
+              <h2 className="font-semibold">{isFr ? 'Sources municipales' : 'Municipal sources'}</h2>
+              {['pointe-claire', 'dorval', 'beaconsfield'].map(slug => (
+                <a className="inline-block py-3 mr-5 underline text-[#2D5016]" key={slug}
+                  href={bylawLinks[slug].url}>{slug.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join('-')}</a>
+              ))}
+            </aside>
+          )}
         </article>
 
         {/* Author bio — real authorship signal (E-E-A-T / AEO) */}

@@ -5,16 +5,13 @@ export const siteConfig = {
   name: "Service d'Arbres Brandse Inc",
   shortName: "Brandse Trees",
   domain: "https://www.servicedarbresbrandse.com",
-  defaultImage: "https://www.servicedarbresbrandse.com/og-image.jpg",
+  defaultImage: "https://www.servicedarbresbrandse.com/gallery/spider-lift.jpg",
   logo: "https://www.servicedarbresbrandse.com/logo.jpg",
   contact: {
     phone: "+1-438-365-5410",
     phoneDisplay: "(438) 365-5410",
     email: "info@brandses.com",
-    // Service-area business — no streetAddress in schema. addressRegion +
-    // postalCode area + areaServed cities cover local SEO without claiming a
-    // physical storefront that doesn't match Google Business Profile.
-    // Matches the Google Business Profile address for NAP consistency.
+    // Keep the public address consistent with the business profile.
     address: { streetAddress: "2489 Rue Sandmere", addressLocality: "Saint-Lazare", addressRegion: "QC", postalCode: "J7T 0A7", addressCountry: "CA" }
   },
   social: {

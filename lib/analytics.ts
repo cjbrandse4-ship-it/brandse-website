@@ -1,20 +1,15 @@
 import { siteConfig } from './seo';
 
 // ──────────────────────────────────────────────────────────────────────────
-// Unified lead tracking
-// ──────────────────────────────────────────────────────────────────────────
-// Every lead surface (contact form, free-estimate form, and phone-number
-// taps) routes through trackLead() so GA4 sees one consistent event. Mark
-// `generate_lead` as a Key Event in GA4 Admin, and register `source` +
-// `method` as custom dimensions to segment contact vs. free-estimate and
-// form vs. phone.
-//
+// Count successful form submissions as leads. A phone tap signals intent
+// only. A completed call requires separate call records.
 // Ads note: we fire the Google Ads conversion ONLY for form submissions,
 // using the shared label below. Phone taps pass adsLabel=null on purpose —
 // Google already tracks calls via its hosted "Calls from ads" / "Clicks to
 // call" actions, so firing an Ads conversion here too would double-count in
 // bidding. Do NOT add a phone Ads label without first retiring those.
 
+const landingPage = typeof window === 'undefined' ? '' : window.location.pathname;
 const GADS_ID = siteConfig.gads; // 'AW-16516759047'
 
 // Shared Google Ads conversion label for form submissions. Per-surface labels
@@ -35,8 +30,18 @@ export function trackLead({ source, method, adsLabel = null, extra = {} }: LeadO
   const gtag = (window as any).gtag;
   if (!gtag) return;
 
-  // GA4 standard lead event — no monetary value, just a counted lead.
-  gtag('event', 'generate_lead', { source, method, ...extra });
+  // Keep first landing context in memory across Next.js navigation. Never
+  // include raw query strings, form fields or contact details.
+  const context = {
+    landing_page: landingPage,
+    landing_language: /^\/fr(?:\/|$)/.test(landingPage) ? 'fr' : 'en',
+    language: document.documentElement.lang,
+  };
+  if (method === 'phone') {
+    gtag('event', 'phone_click', { source, method, ...context });
+    return;
+  }
+  gtag('event', 'generate_lead', { source, method, ...context, ...extra });
 
   // Google Ads conversion (form submissions only). Parallel to GA4, for bidding.
   if (adsLabel) {
