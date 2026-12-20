@@ -1,44 +1,15 @@
 import Link from 'next/link';
-import Head from 'next/head';
 import { Shield, Award, Timer, CheckCircle, Heart, Users, Target, Phone, ArrowRight } from 'lucide-react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 import SEOHead from '../components/SEOHead';
 import { useLanguage } from '../lib/useLanguage';
-import { siteConfig } from '../lib/seo';
 import PageHero from '../components/PageHero';
 
 export default function AboutPage() {
   const { lang, t, getLocalizedPath } = useLanguage();
 
   const valueIcons = [Shield, Heart, Users, Target];
-
-  const orgSchema = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Service d'Arbres Brandse Inc",
-    "url": "https://www.servicedarbresbrandse.com",
-    "logo": "https://www.servicedarbresbrandse.com/logo-schema.png",
-    "foundingDate": "2020",
-    "founder": { "@type": "Person", "name": "Connor Brandse" },
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "2489 Rue Sandmere",
-      "addressLocality": "Saint-Lazare",
-      "postalCode": "J7T 0A7",
-      "addressRegion": "QC",
-      "addressCountry": "CA"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "telephone": "+1-438-365-5410",
-      "contactType": "customer service",
-      "availableLanguage": ["en", "fr"]
-    },
-    "sameAs": [
-      "https://www.facebook.com/brandseinc"
-    ]
-  };
 
   return (
     <>
@@ -48,9 +19,6 @@ export default function AboutPage() {
         path={lang === 'fr' ? '/fr/about' : '/about'}
         lang={lang}
       />
-      <Head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }} />
-      </Head>
       <Header />
 
       <PageHero title={t.about.heroTitle} subtitle={t.about.heroSubtitle} />
@@ -123,7 +91,12 @@ export default function AboutPage() {
       <section className="py-20 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">{t.about.certTitle}</h2>
-          <p className="text-gray-600 mb-10">{t.about.certDesc}</p>
+          <p className="text-gray-600 mb-4">{t.about.certDesc}</p>
+          <p className="text-gray-600 mb-10">
+            {lang === 'fr'
+              ? 'Avant de réserver, demandez à Connor Brandse le nom de l’arboriculteur affecté aux travaux, ses qualifications et une preuve d’assurance responsabilité.'
+              : 'Before booking, ask Connor Brandse who will lead the work, which credentials they hold and how to verify liability coverage.'}
+          </p>
           <div className="flex flex-wrap justify-center gap-4">
             {t.about.certs.map((cert: string, i: number) => (
               <div key={i} className="flex items-center gap-2 px-5 py-3 bg-[#2D5016]/5 rounded-full border border-[#2D5016]/20">

@@ -1,3 +1,5 @@
+import { permitNotes } from './bylawLinks';
+
 export interface CityFaq {
   q: string;
   a: string;
@@ -49,7 +51,6 @@ export const locations: Location[] = [
         paragraphs: [
           'Pointe-Claire\'s established neighborhoods along Lakeshore Road and around Cedar Park are home to some of the West Island\'s most impressive mature trees. Many Silver Maples and Norway Maples in the area are 60 to 80 years old, requiring regular structural pruning to manage deadwood and storm damage risk.',
           'The proximity to Lac Saint-Louis creates unique challenges — high winds off the lake stress exposed trees, and the clay-heavy soil near the waterfront can cause root instability in larger specimens. Our crew works frequently in the Valois, Cedar-Lakeview, and Oneida Park areas addressing these specific conditions.',
-          'The City of Pointe-Claire requires a permit for removing any tree with a trunk diameter of 10 cm or more at chest height on private property. Our team handles the permit application process and ensures compliance with the municipal bylaw on tree protection.',
         ],
         recentWork: [
           'Removed a 70-foot Silver Maple with root rot threatening a home foundation near Cedar Park',
@@ -57,7 +58,7 @@ export const locations: Location[] = [
           'Pruned 12 mature Norway Maples in the Valois Village neighborhood',
         ],
         faqs: [
-          { q: 'Do I need a permit to remove a tree in Pointe-Claire?', a: 'Yes. Pointe-Claire requires a permit for removing any tree with a trunk diameter of 10 cm or more. We handle the permit application as part of our service.' },
+          { q: 'Do I need a permit to remove a tree in Pointe-Claire?', a: permitNotes['pointe-claire'].en },
           { q: 'What are the most common tree problems in Pointe-Claire?', a: 'Wind damage from Lac Saint-Louis exposure, Silver Maple root heaving on older streets, and Emerald Ash Borer damage in White Ash trees are the most common issues we see.' },
           { q: 'How quickly can you respond to a tree emergency in Pointe-Claire?', a: 'We\'re based locally and can typically arrive within 1-2 hours for emergencies in Pointe-Claire.' },
         ],
@@ -66,7 +67,6 @@ export const locations: Location[] = [
         paragraphs: [
           'Les quartiers établis de Pointe-Claire le long du chemin Lakeshore et autour du parc Cedar abritent certains des arbres matures les plus impressionnants de l\'Ouest de l\'Île. De nombreux érables argentés et érables de Norvège de la région ont entre 60 et 80 ans et nécessitent un élagage structurel régulier pour gérer le bois mort et les risques de dommages causés par les tempêtes.',
           'La proximité du Lac Saint-Louis crée des défis uniques — les vents forts du lac stressent les arbres exposés, et le sol argileux près du bord de l\'eau peut causer une instabilité racinaire chez les plus gros spécimens. Notre équipe travaille fréquemment dans les secteurs Valois, Cedar-Lakeview et Oneida Park pour répondre à ces conditions spécifiques.',
-          'La Ville de Pointe-Claire exige un permis pour abattre tout arbre dont le diamètre du tronc est de 10 cm ou plus à hauteur de poitrine sur une propriété privée. Notre équipe s\'occupe de la demande de permis et assure la conformité avec le règlement municipal sur la protection des arbres.',
         ],
         recentWork: [
           'Abattage d\'un érable argenté de 70 pieds avec pourriture racinaire menaçant une fondation près du parc Cedar',
@@ -74,7 +74,7 @@ export const locations: Location[] = [
           'Élagage de 12 érables de Norvège matures dans le quartier Village Valois',
         ],
         faqs: [
-          { q: 'Ai-je besoin d\'un permis pour abattre un arbre à Pointe-Claire?', a: 'Oui. Pointe-Claire exige un permis pour abattre tout arbre dont le diamètre du tronc est de 10 cm ou plus. Nous nous occupons de la demande de permis dans le cadre de notre service.' },
+          { q: 'Ai-je besoin d\'un permis pour abattre un arbre à Pointe-Claire?', a: permitNotes['pointe-claire'].fr },
           { q: 'Quels sont les problèmes d\'arbres les plus courants à Pointe-Claire?', a: 'Les dommages causés par le vent du Lac Saint-Louis, le soulèvement des racines des érables argentés sur les rues plus anciennes et les dommages causés par l\'agrile du frêne sont les problèmes les plus courants.' },
           { q: 'Combien de temps pour intervenir en urgence à Pointe-Claire?', a: 'Nous sommes basés localement et pouvons généralement arriver en 1 à 2 heures pour les urgences à Pointe-Claire.' },
         ],
@@ -174,7 +174,6 @@ export const locations: Location[] = [
         paragraphs: [
           'Beaconsfield is known for its tree-lined streets and spacious residential lots, particularly in the Beaurepaire and Woodland areas. The mature Norway Maples, White Birches, and Blue Spruces that define the neighborhood canopy require careful, experienced arborist care — especially as many are reaching the end of their natural lifespan.',
           'The Emerald Ash Borer has significantly impacted Beaconsfield\'s Ash tree population over the past decade, and many homeowners are dealing with dead or dying Ash trees that need safe removal before they become a hazard. We\'ve removed hundreds of Ash trees across Beaconsfield and can assess whether your tree can be saved with treatment or needs to come down.',
-          'Beaconsfield requires a permit before removing any tree on private property with a diameter of 10 cm or more. The city also has a tree replacement policy — when you remove a tree, you may be required to plant a new one. We handle the full permitting process and can supply and plant the replacement tree.',
         ],
         recentWork: [
           'Removed 8 dead Ash trees affected by Emerald Ash Borer on Woodland Avenue',
@@ -182,7 +181,7 @@ export const locations: Location[] = [
           'Emergency removal of a split White Birch after an ice storm in the Beaurepaire area',
         ],
         faqs: [
-          { q: 'Do I need a permit to remove a tree in Beaconsfield?', a: 'Yes. A permit is required for any tree with a trunk diameter of 10 cm or more. The city may also require you to plant a replacement tree. We take care of the entire permit process.' },
+          { q: 'Do I need a permit to remove a tree in Beaconsfield?', a: permitNotes['beaconsfield'].en },
           { q: 'My Ash tree looks sick — is it the Emerald Ash Borer?', a: 'Very likely. Beaconsfield has been heavily affected by EAB. Signs include thinning canopy, D-shaped exit holes in bark, and bark splitting. We can assess your tree and recommend treatment or removal.' },
           { q: 'How much does tree removal cost in Beaconsfield?', a: 'Costs depend on tree size, location, and complexity. Most residential removals in Beaconsfield range from $500 to $3,000. We provide free on-site estimates.' },
         ],
@@ -191,7 +190,6 @@ export const locations: Location[] = [
         paragraphs: [
           'Beaconsfield est reconnue pour ses rues bordées d\'arbres et ses terrains résidentiels spacieux, particulièrement dans les secteurs Beaurepaire et Woodland. Les érables de Norvège, les bouleaux blancs et les épinettes bleues matures qui définissent la canopée du quartier nécessitent des soins arboricoles attentifs et expérimentés — surtout que beaucoup atteignent la fin de leur durée de vie naturelle.',
           'L\'agrile du frêne a considérablement affecté la population de frênes de Beaconsfield au cours de la dernière décennie, et de nombreux propriétaires font face à des frênes morts ou mourants qui doivent être enlevés de manière sécuritaire avant qu\'ils ne deviennent un danger. Nous avons enlevé des centaines de frênes à travers Beaconsfield et pouvons évaluer si votre arbre peut être sauvé par traitement ou s\'il doit être abattu.',
-          'Beaconsfield exige un permis avant d\'abattre tout arbre sur une propriété privée dont le diamètre est de 10 cm ou plus. La ville a également une politique de remplacement des arbres — lorsque vous enlevez un arbre, vous pouvez être tenu d\'en planter un nouveau. Nous gérons tout le processus de permis et pouvons fournir et planter l\'arbre de remplacement.',
         ],
         recentWork: [
           'Abattage de 8 frênes morts affectés par l\'agrile du frêne sur l\'avenue Woodland',
@@ -199,7 +197,7 @@ export const locations: Location[] = [
           'Enlèvement d\'urgence d\'un bouleau blanc fendu après une tempête de verglas dans le secteur Beaurepaire',
         ],
         faqs: [
-          { q: 'Ai-je besoin d\'un permis pour abattre un arbre à Beaconsfield?', a: 'Oui. Un permis est requis pour tout arbre dont le diamètre du tronc est de 10 cm ou plus. La ville peut également exiger que vous plantiez un arbre de remplacement. Nous nous occupons de tout le processus de permis.' },
+          { q: 'Ai-je besoin d\'un permis pour abattre un arbre à Beaconsfield?', a: permitNotes['beaconsfield'].fr },
           { q: 'Mon frêne semble malade — est-ce l\'agrile du frêne?', a: 'Très probablement. Beaconsfield a été fortement touché par l\'agrile du frêne. Les signes incluent un amincissement de la canopée, des trous de sortie en forme de D dans l\'écorce et le fendillement de l\'écorce. Nous pouvons évaluer votre arbre et recommander un traitement ou l\'abattage.' },
           { q: 'Combien coûte l\'abattage d\'un arbre à Beaconsfield?', a: 'Les coûts dépendent de la taille de l\'arbre, de l\'emplacement et de la complexité. La plupart des abattages résidentiels à Beaconsfield varient de 500 $ à 3 000 $. Nous offrons des estimations gratuites sur place.' },
         ],
@@ -312,7 +310,6 @@ export const locations: Location[] = [
         paragraphs: [
           'Kirkland\'s residential streets are defined by their dense tree canopy — particularly the Sugar Maples and Green Ash trees planted in the 1960s and 1970s when the city was developed. These trees are now mature and many require structural pruning, deadwood removal, or complete removal as they reach the end of their lifespan.',
           'The Emerald Ash Borer has devastated Kirkland\'s Green Ash population. The city has been proactive with its removal program, but many privately owned Ash trees remain standing dead or in decline. Dead Ash trees become brittle and dangerous quickly — if you have one, don\'t wait for it to fall.',
-          'Kirkland requires a permit for any tree removal on private property. The city\'s Environmental Advisory Committee reviews applications and may conduct site visits. We\'ve worked with the committee on hundreds of permit applications and can guide you through the process efficiently.',
         ],
         recentWork: [
           'Removed 12 dead Green Ash trees on a single street in the Kirkland Heights area',
@@ -321,7 +318,7 @@ export const locations: Location[] = [
         ],
         faqs: [
           { q: 'How bad is the Emerald Ash Borer problem in Kirkland?', a: 'Very significant. Most untreated Ash trees in Kirkland are dead or dying. If your Ash tree has a thinning canopy or bark damage, it likely needs to come down. We offer free assessments.' },
-          { q: 'What is the permit process in Kirkland?', a: 'You need a permit for any tree removal on private property. The Environmental Advisory Committee reviews applications. We handle the paperwork and can typically get approval within 2-3 weeks.' },
+          { q: 'What is the permit process in Kirkland?', a: permitNotes['kirkland'].en },
           { q: 'Can you plant replacement trees in Kirkland?', a: 'Yes. We provide full planting services and can recommend species suited to Kirkland\'s soil and climate. Sugar Maple, Red Oak, and native Serviceberry are popular replacements.' },
         ],
       },
@@ -329,7 +326,6 @@ export const locations: Location[] = [
         paragraphs: [
           'Les rues résidentielles de Kirkland sont définies par leur canopée dense — particulièrement les érables à sucre et les frênes verts plantés dans les années 1960 et 1970 lors du développement de la ville. Ces arbres sont maintenant matures et beaucoup nécessitent un élagage structurel, un enlèvement du bois mort ou un abattage complet à mesure qu\'ils atteignent la fin de leur durée de vie.',
           'L\'agrile du frêne a dévasté la population de frênes verts de Kirkland. La ville a été proactive avec son programme d\'abattage, mais de nombreux frênes privés restent debout, morts ou en déclin. Les frênes morts deviennent cassants et dangereux rapidement — si vous en avez un, n\'attendez pas qu\'il tombe.',
-          'Kirkland exige un permis pour tout abattage d\'arbre sur une propriété privée. Le Comité consultatif en environnement de la ville examine les demandes et peut effectuer des visites sur place. Nous avons travaillé avec le comité sur des centaines de demandes de permis et pouvons vous guider efficacement dans le processus.',
         ],
         recentWork: [
           'Abattage de 12 frênes verts morts sur une seule rue dans le secteur Kirkland Heights',
@@ -338,7 +334,7 @@ export const locations: Location[] = [
         ],
         faqs: [
           { q: 'L\'agrile du frêne est-il un problème grave à Kirkland?', a: 'Très important. La plupart des frênes non traités à Kirkland sont morts ou mourants. Si votre frêne a une canopée clairsemée ou des dommages à l\'écorce, il doit probablement être abattu. Nous offrons des évaluations gratuites.' },
-          { q: 'Quel est le processus de permis à Kirkland?', a: 'Vous avez besoin d\'un permis pour tout abattage d\'arbre sur une propriété privée. Le Comité consultatif en environnement examine les demandes. Nous gérons la paperasse et pouvons généralement obtenir l\'approbation en 2 à 3 semaines.' },
+          { q: 'Quel est le processus de permis à Kirkland?', a: permitNotes['kirkland'].fr },
           { q: 'Pouvez-vous planter des arbres de remplacement à Kirkland?', a: 'Oui. Nous offrons des services complets de plantation et pouvons recommander des espèces adaptées au sol et au climat de Kirkland. L\'érable à sucre, le chêne rouge et l\'amélanchier indigène sont des remplacements populaires.' },
         ],
       },
@@ -398,7 +394,7 @@ export const locations: Location[] = [
         paragraphs: [
           'Dorval\'s compact lots and proximity to the airport create a unique environment for tree work. The older neighborhoods around Dorval Avenue and near the waterfront are home to large Silver Maples and American Elms — trees that have adapted to the clay-heavy lake soil but now face age-related decline and disease pressure.',
           'Space is tight in many Dorval properties, which means tree removal often requires careful rigging and sectional takedown rather than felling. Our crew regularly works in constrained spaces between houses, over pools, and near garages where precision is critical.',
-          'Dorval is part of the Agglomeration of Montreal and follows its tree protection regulations. A permit is required for tree removal. The city has been actively replanting and encourages homeowners to maintain and replace their trees.',
+          permitNotes['dorval'].en,
         ],
         recentWork: [
           'Sectional removal of a 60-foot Silver Maple between two houses with only 8 feet of clearance',
@@ -407,7 +403,7 @@ export const locations: Location[] = [
         ],
         faqs: [
           { q: 'Can you remove a tree in a tight space in Dorval?', a: 'Yes. Many Dorval lots are compact, and we specialize in sectional removal — dismantling the tree piece by piece with rigging to avoid damage to homes, pools, and fences.' },
-          { q: 'Does Dorval require a tree removal permit?', a: 'Yes. As part of the Montreal Agglomeration, Dorval follows Montreal\'s tree protection regulations. We handle the permit process for you.' },
+          { q: 'Does Dorval require a tree removal permit?', a: 'Check with Dorval before scheduling. We can help with the application.' },
           { q: 'Are there many Elm trees left in Dorval?', a: 'Some, but Dutch Elm Disease has taken many. If your Elm still looks healthy, treatment may be worthwhile to protect it. We can assess and recommend the best approach.' },
         ],
       },
@@ -415,7 +411,7 @@ export const locations: Location[] = [
         paragraphs: [
           'Les terrains compacts de Dorval et la proximité de l\'aéroport créent un environnement unique pour les travaux d\'arbres. Les quartiers plus anciens autour de l\'avenue Dorval et près du bord de l\'eau abritent de grands érables argentés et ormes d\'Amérique — des arbres qui se sont adaptés au sol argileux du lac mais font maintenant face au déclin lié à l\'âge et à la pression des maladies.',
           'L\'espace est restreint sur de nombreuses propriétés à Dorval, ce qui signifie que l\'abattage nécessite souvent un gréage minutieux et un démontage par sections plutôt qu\'un abattage simple. Notre équipe travaille régulièrement dans des espaces restreints entre les maisons, au-dessus des piscines et près des garages où la précision est essentielle.',
-          'Dorval fait partie de l\'Agglomération de Montréal et suit ses réglementations de protection des arbres. Un permis est requis pour l\'abattage d\'arbres. La ville replante activement et encourage les propriétaires à entretenir et à remplacer leurs arbres.',
+          permitNotes['dorval'].fr,
         ],
         recentWork: [
           'Abattage par sections d\'un érable argenté de 60 pieds entre deux maisons avec seulement 8 pieds de dégagement',
@@ -424,7 +420,7 @@ export const locations: Location[] = [
         ],
         faqs: [
           { q: 'Pouvez-vous abattre un arbre dans un espace restreint à Dorval?', a: 'Oui. Beaucoup de terrains à Dorval sont compacts, et nous sommes spécialisés dans l\'abattage par sections — en démontant l\'arbre pièce par pièce avec du gréage pour éviter les dommages aux maisons, piscines et clôtures.' },
-          { q: 'Dorval exige-t-il un permis d\'abattage d\'arbres?', a: 'Oui. En tant que partie de l\'Agglomération de Montréal, Dorval suit les réglementations de protection des arbres de Montréal. Nous gérons le processus de permis pour vous.' },
+          { q: 'Dorval exige-t-il un permis d\'abattage d\'arbres?', a: 'Vérifiez les exigences de Dorval avant de réserver. Nous pouvons vous aider à préparer la demande.' },
           { q: 'Reste-t-il beaucoup d\'ormes à Dorval?', a: 'Quelques-uns, mais la maladie hollandaise de l\'orme en a pris beaucoup. Si votre orme semble encore en santé, un traitement peut valoir la peine pour le protéger. Nous pouvons évaluer et recommander la meilleure approche.' },
         ],
       },

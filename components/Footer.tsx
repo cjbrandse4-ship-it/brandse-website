@@ -26,11 +26,11 @@ export default function Footer() {
       <div className="border-b border-gray-800">
         <div className="max-w-4xl mx-auto px-4 py-14 text-center">
           <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
-            {isFr ? 'Pret a commencer?' : 'Ready to get started?'}
+            {isFr ? 'Prêt à commencer ?' : 'Ready to get started?'}
           </h2>
           <p className="text-gray-400 mb-8 max-w-xl mx-auto">
             {isFr
-              ? 'Obtenez une soumission gratuite de nos arboriculteurs certifies'
+              ? 'Obtenez une soumission gratuite de nos arboriculteurs certifiés'
               : 'Get a free quote from our certified arborists today'}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -38,7 +38,7 @@ export default function Footer() {
               href={getLocalizedPath('/contact')}
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#2D5016] text-white rounded-lg font-semibold hover:bg-[#3a6b1d] transition-colors"
             >
-              {isFr ? 'Soumission Gratuite' : 'Get Free Quote'} <ArrowRight className="w-4 h-4" />
+              {isFr ? 'Soumission gratuite' : 'Get Free Quote'} <ArrowRight className="w-4 h-4" />
             </Link>
             <a
               href={`tel:${siteConfig.contact.phone}`}

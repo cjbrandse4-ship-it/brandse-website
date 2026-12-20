@@ -6,7 +6,7 @@ export type Lang = 'en' | 'fr';
 
 export function useLanguage() {
   const router = useRouter();
-  const lang: Lang = router.asPath.startsWith('/fr') ? 'fr' : 'en';
+  const lang: Lang = /^\/fr(?:[/?#]|$)/.test(router.asPath) ? 'fr' : 'en';
   const t = translations[lang];
 
   // Takes the English path; on the French site returns the French URL,

@@ -106,7 +106,7 @@ export const translations = {
       heroSubtitle: 'From routine maintenance to 24/7 emergency response, we provide comprehensive tree care solutions for residential and commercial properties across Saint-Lazare, Pointe-Claire, Hudson, Beaconsfield, Vaudreuil, Kirkland, Dollard-des-Ormeaux, Dorval, Senneville, Baie-D\'Urfé, Île-Perrot, and Pincourt.',
       whyChooseTitle: 'Why Choose Our Services?',
       whyChooseDesc: 'We combine expertise, safety, and customer satisfaction in every project',
-      stat1Title: 'Years Experience',
+      stat1Title: 'Year founded',
       stat1Desc: 'Serving West Island since 2020',
       stat2Title: 'Satisfaction Rate',
       stat2Desc: 'Customer satisfaction guaranteed',
@@ -124,7 +124,7 @@ export const translations = {
       heroSubtitle: 'Your trusted partner for professional tree care in West Island Montreal since 2020',
       storyTitle: 'Our Story',
       story1: 'Service d\'Arbres Brandse was founded in 2020 with a simple mission: to provide West Island Montreal homeowners with professional, reliable tree care services they can trust. What started as a small family operation has grown into one of the region\'s most respected tree service companies.',
-      story2: 'Over the past 5 years, we\'ve built our reputation on quality workmanship, safety, and customer satisfaction. Our team of certified arborists brings decades of combined experience to every project, from routine maintenance to complex tree removals.',
+      story2: 'We\'ve built our reputation on quality workmanship, safety, and customer satisfaction. Our team of certified arborists brings decades of combined experience to every project, from routine maintenance to complex tree removals.',
       story3: 'Today, we\'re proud to serve 23 communities across the West Island of Montreal and Vaudreuil-Soulanges — from Lachine in the east to Rigaud in the west, and everywhere in between. We maintain the health and beauty of thousands of trees while ensuring the safety of properties and families.',
       missionTitle: 'Our Mission',
       missionDesc: 'To provide exceptional tree care services that enhance the beauty, health, and safety of our community\'s urban forest while delivering outstanding customer service and value.',
@@ -139,7 +139,7 @@ export const translations = {
       whyChoose: [
         { title: 'Licensed & CNESST Insured', desc: 'Full liability and workers compensation insurance for your complete protection and peace of mind.' },
         { title: 'Certified Arborists', desc: 'Our team includes ISA certified arborists with extensive knowledge of tree biology and care.' },
-        { title: '15+ Years Experience', desc: 'Serving West Island Montreal with professional tree care since 2020.' }
+        { title: 'Local since 2020', desc: 'Serving West Island Montreal with professional tree care since 2020.' }
       ],
       certTitle: 'Certifications & Credentials',
       certDesc: 'Our commitment to excellence is backed by professional certifications',
@@ -356,7 +356,7 @@ export const translations = {
       heroSubtitle: 'De l\'entretien de routine aux interventions d\'urgence 24/7, nous offrons des solutions complètes pour les propriétés à travers Saint-Lazare, Pointe-Claire, Hudson, Beaconsfield, Vaudreuil, Kirkland, Dollard-des-Ormeaux, Dorval, Senneville, Baie-D\'Urfé, Île-Perrot et Pincourt.',
       whyChooseTitle: 'Pourquoi choisir nos services?',
       whyChooseDesc: 'Nous combinons expertise, sécurité et satisfaction client dans chaque projet',
-      stat1Title: 'Années d\'expérience',
+      stat1Title: 'Année de fondation',
       stat1Desc: 'Desservant l\'Ouest de l\'Île depuis 2020',
       stat2Title: 'Taux de satisfaction',
       stat2Desc: 'Satisfaction client garantie',
@@ -374,7 +374,7 @@ export const translations = {
       heroSubtitle: 'Votre partenaire de confiance pour l\'entretien professionnel des arbres dans l\'Ouest de l\'Île de Montréal depuis 2020',
       storyTitle: 'Notre histoire',
       story1: 'Service d\'Arbres Brandse a été fondé en 2020 avec une mission simple : fournir aux propriétaires de l\'Ouest de l\'Île de Montréal des services d\'entretien d\'arbres professionnels et fiables en qui ils peuvent avoir confiance.',
-      story2: 'Au cours des 5 dernières années, nous avons bâti notre réputation sur la qualité du travail, la sécurité et la satisfaction du client. Notre équipe d\'arboriculteurs certifiés apporte des décennies d\'expérience combinée à chaque projet.',
+      story2: 'Nous avons bâti notre réputation sur la qualité du travail, la sécurité et la satisfaction du client. Notre équipe d\'arboriculteurs certifiés apporte des décennies d\'expérience combinée à chaque projet.',
       story3: 'Aujourd\'hui, nous sommes fiers de desservir 23 communautés de l\'Ouest de l\'Île de Montréal et de Vaudreuil-Soulanges — de Lachine à l\'est jusqu\'à Rigaud à l\'ouest. Nous maintenons la santé et la beauté de milliers d\'arbres.',
       missionTitle: 'Notre mission',
       missionDesc: 'Fournir des services exceptionnels d\'entretien des arbres qui rehaussent la beauté, la santé et la sécurité de la forêt urbaine de notre communauté tout en offrant un service à la clientèle et une valeur exceptionnels.',
@@ -389,7 +389,7 @@ export const translations = {
       whyChoose: [
         { title: 'Licencié et assuré CNESST', desc: 'Assurance responsabilité civile complète et assurance contre les accidents du travail pour votre protection totale.' },
         { title: 'Arboriculteurs certifiés', desc: 'Notre équipe comprend des arboriculteurs certifiés ISA ayant une connaissance approfondie de la biologie des arbres.' },
-        { title: '15+ ans d\'expérience', desc: 'Au service de l\'Ouest de l\'Île de Montréal avec des soins d\'arbres professionnels depuis 2020.' }
+        { title: 'Entreprise locale depuis 2020', desc: 'Au service de l\'Ouest de l\'Île de Montréal avec des soins d\'arbres professionnels depuis 2020.' }
       ],
       certTitle: 'Certifications et accréditations',
       certDesc: 'Notre engagement envers l\'excellence est soutenu par des certifications professionnelles',

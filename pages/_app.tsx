@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 import type { AppProps } from "next/app";
+import { useLanguage } from '../lib/useLanguage';
 import { useEffect } from 'react';
 import { DM_Sans, Inter } from 'next/font/google';
 import ScrollToTop from '../components/ScrollToTop';
@@ -20,9 +21,12 @@ const inter = Inter({
 });
 
 export default function App({ Component, pageProps }: AppProps) {
+  const { lang } = useLanguage();
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+
   // Site-wide phone-tap tracking: one delegated listener catches every tel:
   // link (header, footer, service pages, landing pages) so phone leads land
-  // in GA4 as generate_lead. GA4 only — no Ads conversion (see lib/analytics).
+  // in GA4 as phone_click. GA4 only — no Ads conversion (see lib/analytics).
   useEffect(() => {
     function onClick(e: MouseEvent) {
       const target = e.target as HTMLElement | null;
@@ -35,7 +39,7 @@ export default function App({ Component, pageProps }: AppProps) {
 
   return (
     <div className={`${dmSans.variable} ${inter.variable}`}>
-      <a href="#main-content" className="skip-link">Skip to content</a>
+      <a href="#main-content" className="skip-link">{lang === 'fr' ? 'Aller au contenu' : 'Skip to content'}</a>
       <Component {...pageProps} />
       <ScrollToTop />
     </div>

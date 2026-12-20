@@ -60,7 +60,7 @@ export const serviceGuides: Record<ServiceKey, { en: GuideContent; fr: GuideCont
         },
       ],
       faqs: [
-        { q: 'Do I need a permit to remove a tree?', a: "In most of our service area, yes, especially for larger trees. Fees range from about $50 to $150 depending on the city. We apply for the permit for you as part of the job." },
+        { q: 'Do I need a permit to remove a tree?', a: "In most of our service area, yes, especially for larger trees. Ask the city about its current fee and any separate refundable deposit. We apply for the permit for you as part of the job." },
         { q: 'Can you remove a tree that is very close to my house?', a: "Yes. We take it down in small sections and lower each one with ropes, or lift the sections out with our spider lift or a crane when there is no room to lower them." },
         { q: 'Should I remove a dead ash tree right away?', a: "It's best not to wait. Ash trees killed by the emerald ash borer turn brittle quickly, drop limbs, and become more dangerous to take down the longer they stand. See our [emerald ash borer guide](/blog/emerald-ash-borer-kirkland-baie-durfe)." },
         { q: 'Are you licensed and insured?', a: "Yes. We are licensed, insured with the CNESST for workers' compensation, and carry liability insurance. Ask any company you're considering, including us, for proof before work begins." },
@@ -104,7 +104,7 @@ export const serviceGuides: Record<ServiceKey, { en: GuideContent; fr: GuideCont
         },
       ],
       faqs: [
-        { q: "Ai-je besoin d'un permis pour abattre un arbre ?", a: "Dans la plupart des villes de notre territoire, oui, surtout pour les gros arbres. Les frais varient d'environ 50 $ à 150 $ selon la ville. Nous faisons la demande de permis pour vous dans le cadre du contrat." },
+        { q: "Ai-je besoin d'un permis pour abattre un arbre ?", a: "Dans la plupart des villes de notre territoire, oui, surtout pour les gros arbres. Vérifiez les frais et tout dépôt remboursable auprès de la Ville. Nous faisons la demande de permis pour vous dans le cadre du contrat." },
         { q: 'Pouvez-vous abattre un arbre très près de ma maison ?', a: "Oui. Nous le démontons en petites sections que nous descendons au câble, ou nous sortons les sections avec notre nacelle araignée ou une grue quand il n'y a pas d'espace pour les descendre." },
         { q: 'Dois-je faire abattre un frêne mort tout de suite ?', a: "Mieux vaut ne pas attendre. Les frênes tués par l'agrile deviennent vite cassants, perdent des branches et sont plus dangereux à abattre à mesure que le temps passe. Lisez notre [guide sur l'agrile du frêne](/blog/emerald-ash-borer-kirkland-baie-durfe)." },
         { q: 'Êtes-vous licenciés et assurés ?', a: "Oui. Nous sommes licenciés, assurés auprès de la CNESST et nous détenons une assurance responsabilité. Demandez une preuve à toute entreprise que vous envisagez, y compris nous, avant le début des travaux." },

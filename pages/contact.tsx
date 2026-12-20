@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect, FormEvent } from 'react';
+import { useRouter } from 'next/router';
+import { getLocation } from '../data/locations';
 import Link from 'next/link';
 import { Phone, Mail, Clock, MapPin, Send, CheckCircle, XCircle } from 'lucide-react';
 import Header from '../components/Header';
@@ -27,6 +29,13 @@ export default function ContactPage() {
   useEffect(() => { openedAt.current = Date.now(); }, []);
 
   const areas = t.common.areas as string[];
+  const { query, isReady } = useRouter();
+  const town = typeof query.town === 'string' ? getLocation(query.town) : undefined;
+  useEffect(() => {
+    if (isReady && town && areas.includes(town.name)) {
+      setForm(previous => ({ ...previous, area: town.name }));
+    }
+  }, [isReady, town, areas]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -43,7 +52,10 @@ export default function ContactPage() {
       setStatus('success');
       setForm({ name: '', email: '', phone: '', area: '', message: '' });
       // GA4 lead event + Google Ads conversion (shared helper).
-      trackLead({ source: 'contact', method: 'form', adsLabel: FORM_CONVERSION_LABEL });
+      trackLead({
+        source: 'contact', method: 'form', adsLabel: FORM_CONVERSION_LABEL,
+        extra: { city: form.area, source_town: town?.slug },
+      });
     } catch {
       setStatus('error');
     } finally {

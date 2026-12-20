@@ -10,17 +10,13 @@ interface Props {
   lang?: 'en' | 'fr';
 }
 
-// NOTE: public/og-image.jpg is currently 1600x2133 (portrait). Social
-// platforms (Facebook, LinkedIn, Slack) expect 1.91:1 landscape (1200x630)
-// and will crop awkwardly. Replace the source file with a properly sized
-// version when possible — these dimensions are declared honestly so platforms
-// don't reject the card, but the visual result will be cropped.
-const OG_IMAGE_WIDTH = 1600;
-const OG_IMAGE_HEIGHT = 2133;
+// The landscape gallery photo is separate from the portrait hero.
+const OG_IMAGE_WIDTH = 2560;
+const OG_IMAGE_HEIGHT = 1920;
 
 export default function SEOHead({ title, description, path = '/', image, lang = 'en' }: Props) {
   const url = `${siteConfig.domain}${path}`;
-  const ogImage = image || siteConfig.defaultImage;
+  const ogImage = image ? new URL(image, siteConfig.domain).href : siteConfig.defaultImage;
   const isCustomImage = !!image;
   const altPath = lang === 'en' ? toFrPath(path) : toEnPath(path);
   const ogLocale = lang === 'fr' ? 'fr_CA' : 'en_CA';

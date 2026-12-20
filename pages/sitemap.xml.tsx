@@ -1,7 +1,7 @@
 import { GetServerSideProps } from 'next';
 import { locations } from '../data/locations';
 import { blogPosts } from '../data/blogPosts';
-import { pageDates, cityPagesDate } from '../data/pageDates';
+import { pageDates, cityPageDate } from '../data/pageDates';
 import { toFrPath } from '../lib/frPaths';
 
 // Static-page release date — bump when site structure or copy materially
@@ -23,7 +23,7 @@ function generateSitemap(): string {
   // source as the visible "Last updated" line and schema dateModified.
   const staticPages: SitemapEntry[] = [
     { path: '/', priority: '1.0', changefreq: 'weekly', lastmod: STATIC_PAGES_RELEASE },
-    { path: '/services', priority: '0.8', changefreq: 'monthly', lastmod: STATIC_PAGES_RELEASE },
+    { path: '/services', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-20' },
     { path: '/tree-removal', priority: '0.8', changefreq: 'monthly', lastmod: pageDates['/tree-removal'] },
     { path: '/stump-grinding', priority: '0.8', changefreq: 'monthly', lastmod: pageDates['/stump-grinding'] },
     { path: '/tree-trimming', priority: '0.8', changefreq: 'monthly', lastmod: pageDates['/tree-trimming'] },
@@ -33,7 +33,7 @@ function generateSitemap(): string {
     { path: '/hard-to-reach-tree-removal', priority: '0.8', changefreq: 'monthly', lastmod: pageDates['/hard-to-reach-tree-removal'] },
     { path: '/tree-removal-cost', priority: '0.8', changefreq: 'monthly', lastmod: pageDates['/tree-removal-cost'] },
     { path: '/christmas-lights', priority: '0.8', changefreq: 'monthly', lastmod: pageDates['/christmas-lights'] },
-    { path: '/about', priority: '0.8', changefreq: 'monthly', lastmod: STATIC_PAGES_RELEASE },
+    { path: '/about', priority: '0.8', changefreq: 'monthly', lastmod: '2026-12-20' },
     { path: '/gallery', priority: '0.6', changefreq: 'monthly', lastmod: STATIC_PAGES_RELEASE },
     { path: '/blog', priority: '0.7', changefreq: 'weekly', lastmod: STATIC_PAGES_RELEASE },
     { path: '/faq', priority: '0.6', changefreq: 'monthly', lastmod: STATIC_PAGES_RELEASE },
@@ -44,7 +44,7 @@ function generateSitemap(): string {
     path: `/${l.slug}`,
     priority: '0.7',
     changefreq: 'monthly',
-    lastmod: cityPagesDate,
+    lastmod: cityPageDate(l.slug),
   }));
 
   // Blog `lastmod` reads from the post's own `updated` (or publish `date`) —
@@ -68,6 +68,7 @@ function generateSitemap(): string {
     <priority>${page.priority}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${domain}${page.path}" />
     <xhtml:link rel="alternate" hreflang="fr" href="${domain}${frPath}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${domain}${page.path}" />
   </url>`,
     `  <url>
     <loc>${domain}${frPath}</loc>
@@ -76,6 +77,7 @@ function generateSitemap(): string {
     <priority>${page.priority}</priority>
     <xhtml:link rel="alternate" hreflang="en" href="${domain}${page.path}" />
     <xhtml:link rel="alternate" hreflang="fr" href="${domain}${frPath}" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${domain}${page.path}" />
   </url>`,
     ];
   });

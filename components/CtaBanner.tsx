@@ -13,9 +13,9 @@ export default function CtaBanner({ title, subtitle }: CtaBannerProps) {
   const { lang, t, getLocalizedPath } = useLanguage();
   const isFr = lang === 'fr';
 
-  const heading = title || (isFr ? 'Vivez la Difference Brandse' : 'Experience the Brandse Difference');
+  const heading = title || (isFr ? 'Découvrez la différence Brandse' : 'Experience the Brandse Difference');
   const sub = subtitle || (isFr
-    ? 'Rejoignez des centaines de clients satisfaits a travers l\'Ouest de l\'Ile de Montreal'
+    ? 'Rejoignez des centaines de clients satisfaits à travers l’Ouest-de-l’Île de Montréal'
     : 'Join hundreds of satisfied customers across West Island Montreal');
 
   return (

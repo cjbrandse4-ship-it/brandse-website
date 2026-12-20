@@ -1,13 +1,11 @@
-# Default: allow everything except API routes and build internals
+# Default: allow everything except API routes
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /_next/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
-Disallow: /_next/
 
 # ── AI assistants & answer engines — explicitly welcome ──
 # ChatGPT search (index + live browsing)

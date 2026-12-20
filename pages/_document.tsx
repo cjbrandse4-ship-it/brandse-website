@@ -1,3 +1,4 @@
+import { ORG_ID, siteConfig } from '../lib/seo';
 import Document, { Html, Head, Main, NextScript, DocumentContext, DocumentInitialProps } from "next/document";
 
 interface MyDocumentProps extends DocumentInitialProps {
@@ -8,7 +9,7 @@ class MyDocument extends Document<MyDocumentProps> {
   static async getInitialProps(ctx: DocumentContext): Promise<MyDocumentProps> {
     const initialProps = await Document.getInitialProps(ctx);
     const url = ctx.req?.url || ctx.asPath || '';
-    const lang: 'en' | 'fr' = url.startsWith('/fr') ? 'fr' : 'en';
+    const lang: 'en' | 'fr' = /^\/fr(?:[/?#]|$)/.test(url) ? 'fr' : 'en';
     return { ...initialProps, lang };
   }
 
@@ -33,18 +34,20 @@ class MyDocument extends Document<MyDocumentProps> {
           // Address matches the Google Business Profile (2489 Rue Sandmere,
           // Saint-Lazare) for NAP consistency. Keep the two in sync — a
           // mismatch between site schema and GBP hurts local rankings.
-          "@type": "TreeService",
+          "@type": "HomeAndConstructionBusiness",
           // Stable entity id — every Service/city schema references this node
           // instead of embedding its own copy of the organization.
-          "@id": "https://www.servicedarbresbrandse.com/#organization",
-          "name": "Service d'Arbres Brandse Inc",
+          "@id": ORG_ID,
+          "name": siteConfig.name,
           "alternateName": "Brandse Tree Service",
-          "url": "https://www.servicedarbresbrandse.com",
-          "logo": "https://www.servicedarbresbrandse.com/logo-schema.png",
-          "image": "https://www.servicedarbresbrandse.com/og-image.jpg",
-          "telephone": "+1-438-365-5410",
-          "email": "info@brandses.com",
-          "address": { "@type": "PostalAddress", "streetAddress": "2489 Rue Sandmere", "addressLocality": "Saint-Lazare", "addressRegion": "QC", "postalCode": "J7T 0A7", "addressCountry": "CA" },
+          "url": siteConfig.domain,
+          "logo": siteConfig.logo,
+          "image": siteConfig.defaultImage,
+          "telephone": siteConfig.contact.phone,
+          "email": siteConfig.contact.email,
+          "foundingDate": "2020",
+          "founder": { "@type": "Person", "name": "Connor Brandse" },
+          "address": { "@type": "PostalAddress", ...siteConfig.contact.address },
           "areaServed": [
             { "@type": "City", "name": "Pointe-Claire" }, { "@type": "City", "name": "Beaconsfield" },
             { "@type": "City", "name": "Kirkland" }, { "@type": "City", "name": "Dorval" },
@@ -72,14 +75,14 @@ class MyDocument extends Document<MyDocumentProps> {
           // review markup on a business's own LocalBusiness/Organization entity
           // (GSC flags it as: Invalid object type for field "<parent_node>").
           // Star ratings for the business come from Google Business Profile.
-          "contactPoint": { "@type": "ContactPoint", "telephone": "+1-438-365-5410", "contactType": "customer service", "email": "info@brandses.com", "availableLanguage": ["en", "fr"] },
+          "contactPoint": { "@type": "ContactPoint", "telephone": siteConfig.contact.phone, "contactType": "customer service", "email": siteConfig.contact.email, "availableLanguage": ["en", "fr"] },
           // Verified profiles only: real Facebook page + the Google Business
           // Profile's permanent Maps link (cid = the listing's own id, checked
           // Nov 2026 to open "Service d'Arbres Brandse Inc"; a search URL can
           // match other places). No business Instagram exists (searched Sept
           // 2026) — add here + in siteConfig.social + Footer if one is created.
           "sameAs": [
-            "https://www.facebook.com/brandseinc",
+            siteConfig.social.facebook,
             "https://www.google.com/maps?cid=10308878411507309838"
           ],
           "hasMap": "https://www.google.com/maps?cid=10308878411507309838",
@@ -103,10 +106,10 @@ class MyDocument extends Document<MyDocumentProps> {
           "@context": "https://schema.org",
           "@type": "WebSite",
           "@id": "https://www.servicedarbresbrandse.com/#website",
-          "name": "Service d'Arbres Brandse Inc",
-          "url": "https://www.servicedarbresbrandse.com",
+          "name": siteConfig.name,
+          "url": siteConfig.domain,
           "inLanguage": ["en-CA", "fr-CA"],
-          "publisher": { "@id": "https://www.servicedarbresbrandse.com/#organization" }
+          "publisher": { "@id": ORG_ID }
         }) }} />
       </Head>
       <body className="antialiased">

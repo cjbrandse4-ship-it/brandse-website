@@ -1,3 +1,4 @@
+import { bylawLinks, permitNotes } from '../data/bylawLinks';
 import Link from 'next/link';
 import Head from 'next/head';
 import { Phone, DollarSign, CheckCircle, ChevronDown, ArrowRight } from 'lucide-react';
@@ -93,17 +94,17 @@ export default function TreeRemovalCostPage() {
       ];
 
   const permitCities = [
-    { name: 'Pointe-Claire', slug: 'pointe-claire', fee: isFr ? '50 $ – 100 $' : '$50 – $100' },
-    { name: 'Dorval', slug: 'dorval', fee: isFr ? 'environ 50 $ – 100 $' : 'roughly $50 – $100' },
-    { name: 'Beaconsfield', slug: 'beaconsfield', fee: isFr ? 'jusqu\'à 150 $' : 'up to $150' },
-    { name: 'Kirkland', slug: 'kirkland', fee: isFr ? '75 $ – 125 $' : '$75 – $125' },
-  ];
+    { name: 'Pointe-Claire', slug: 'pointe-claire' },
+    { name: 'Dorval', slug: 'dorval' },
+    { name: 'Beaconsfield', slug: 'beaconsfield' },
+    { name: 'Kirkland', slug: 'kirkland' },
+  ] as const;
 
   const faqs = isFr
     ? [
         { q: 'Combien coûte l\'abattage d\'un arbre moyen dans l\'Ouest de l\'Île ?', a: 'Un arbre moyen de 10 à 18 mètres — érable argenté mature, bouleau ou frêne — coûte généralement entre 1 200 $ et 3 000 $ à abattre, incluant l\'ébranchage, le déchiquetage des branches et le tronçonnage du tronc.' },
         { q: 'L\'essouchage est-il inclus dans le prix ?', a: 'Habituellement non — l\'essouchage est un service distinct qui ajoute généralement 200 $ à 500 $ selon le diamètre de la souche. Nos soumissions écrites détaillent chaque élément pour qu\'il n\'y ait aucune surprise.' },
-        { q: 'Ai-je besoin d\'un permis et combien coûte-t-il ?', a: 'La plupart des municipalités de l\'Ouest de l\'Île exigent un permis avant d\'abattre un arbre. Les frais varient de 50 $ à 150 $ selon la ville. Nous gérons la demande de permis dans le cadre de notre service.' },
+        { q: 'Ai-je besoin d\'un permis et combien coûte-t-il ?', a: 'La plupart des municipalités de l\'Ouest de l\'Île exigent un permis avant d\'abattre un arbre. Vérifiez les frais et tout dépôt remboursable auprès de la Ville. Nous gérons la demande de permis dans le cadre de notre service.' },
         { q: 'Pourquoi la soumission la moins chère est-elle risquée ?', a: 'Des opérateurs sans licence ni assurance offrent parfois des prix très bas. Si un travailleur se blesse sur votre propriété ou si l\'arbre endommage votre maison ou la clôture du voisin, vous pourriez être tenu responsable. Exigez toujours une preuve d\'assurance responsabilité (minimum 2 millions $) et l\'inscription à la CNESST.' },
         { q: 'Dois-je replanter un arbre après l\'abattage ?', a: 'Certaines villes l\'exigent : un ou deux arbres de remplacement pour chaque arbre abattu. L\'achat et la plantation ajoutent généralement 200 $ à 600 $. Nous vous indiquons si votre ville l\'exige lors de la demande de permis, et nous pouvons faire la plantation.' },
         { q: 'L\'hiver est-il moins cher pour abattre un arbre ?', a: 'Souvent, oui. Le sol gelé protège la pelouse et facilite l\'accès de l\'équipement, les couronnes sans feuilles se démontent plus vite, et l\'horaire est plus flexible. C\'est l\'un des meilleurs moments de l\'année pour planifier un abattage non urgent.' },
@@ -111,7 +112,7 @@ export default function TreeRemovalCostPage() {
     : [
         { q: 'How much does it cost to remove a medium tree in the West Island?', a: 'A medium tree of 10 to 18 metres — a mature silver maple, birch, or ash — typically costs $1,200 to $3,000 to remove, including limbing, chipping the brush, and cutting the trunk into sections.' },
         { q: 'Is stump grinding included in the price?', a: 'Usually not — stump grinding is a separate service that typically adds $200 to $500 depending on stump diameter. Our written quotes itemize everything so there are no surprises.' },
-        { q: 'Do I need a permit, and how much does it cost?', a: 'Most West Island municipalities require a permit before removing a tree. Fees range from about $50 to $150 depending on the city. We handle the permit application as part of our service.' },
+        { q: 'Do I need a permit, and how much does it cost?', a: 'Most West Island municipalities require a permit before removing a tree. Ask the city about its current fee and any separate refundable deposit. We handle the permit application as part of our service.' },
         { q: 'Why is the cheapest quote often the riskiest?', a: 'Unlicensed, uninsured operators sometimes offer very low prices. If a worker is injured on your property or the tree damages your home or your neighbour\'s fence, you could be held liable. Always ask for proof of liability insurance (at least $2 million) and CNESST workers\' compensation registration.' },
         { q: 'Do I have to replant after a removal?', a: 'Some cities require it: one or two replacement trees for every tree removed. Buying and planting them typically adds $200 to $600. We tell you whether your city requires it when we file the permit, and we can do the planting.' },
         { q: 'Is winter cheaper for tree removal?', a: 'Often, yes. Frozen ground protects your lawn and improves equipment access, leafless crowns come down faster, and scheduling is more flexible. It\'s one of the best times of year to book a non-emergency removal.' },
@@ -231,22 +232,20 @@ export default function TreeRemovalCostPage() {
             </h2>
             <p className="text-gray-600 mb-8">
               {isFr
-                ? 'La plupart des municipalités exigent un permis avant l\'abattage. Nous gérons la demande pour vous. Frais typiques :'
-                : 'Most municipalities require a permit before removal. We handle the application for you. Typical fees:'}
+                ? 'La plupart des municipalités exigent un permis avant l\'abattage. Nous gérons la demande pour vous. Les frais et les dépôts de la Ville sont distincts du coût des travaux. Montants en dollars canadiens, vérifiés le 20 décembre 2026.'
+                : 'Most municipalities require a permit before removal. We handle the application for you. Municipal fees and deposits are separate from the removal quote. Amounts in Canadian dollars, checked December 20, 2026.'}
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
               {permitCities.map((c) => (
-                <Link
-                  key={c.slug}
-                  href={getLocalizedPath(`/${c.slug}`)}
-                  className="group bg-white rounded-xl border border-gray-200 p-5 hover:shadow-md transition-shadow flex items-center justify-between"
-                >
-                  <div>
-                    <p className="font-semibold text-gray-900">{c.name}</p>
-                    <p className="text-sm text-gray-500">{c.fee}</p>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-[#2D5016] group-hover:translate-x-1 transition-transform" />
-                </Link>
+                <div key={c.slug} className="bg-white rounded-xl border border-gray-200 p-5">
+                  <h3 className="font-semibold text-gray-900">
+                    <Link href={getLocalizedPath(`/${c.slug}`)} className="underline">{c.name}</Link>
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{permitNotes[c.slug][lang]}</p>
+                  <a href={bylawLinks[c.slug].url} className="inline-block mt-3 text-sm text-[#2D5016] underline">
+                    {isFr ? 'Source officielle' : 'City requirements'} · {c.name}
+                  </a>
+                </div>
               ))}
             </div>
             <p className="text-sm text-gray-500 mt-4">
